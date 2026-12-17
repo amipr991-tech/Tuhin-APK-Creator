@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuhin APK Creator Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px 14px;
+ background:#080d1c;color:#edf0ff;
+ font-family:Arial,sans-serif;
+}
+.container{
+ max-width:650px;margin:auto;padding:24px 18px;
+ background:#11172d;border:1px solid #343b65;
+ border-radius:25px;
+ box-shadow:0 0 35px #18255b55;
+}
+.logo{
+ width:110px;height:110px;margin:0 auto 22px;
+ border-radius:25px;border:3px solid #00edc4;
+ display:flex;align-items:center;justify-content:center;
+ font-size:48px;
+ box-shadow:0 0 24px #00edc477;
+}
+h1{
+ text-align:center;font-size:27px;
+ background:linear-gradient(90deg,#20d8ee,#39e7a1);
+ -webkit-background-clip:text;color:transparent;
+}
+.subtitle{text-align:center;color:#aab8d7;line-height:1.8}
+.badge{
+ text-align:center;border:1px solid #8a54bd;
+ padding:12px;border-radius:25px;
+ margin:25px 0;font-size:13px;
+}
+.telegram{
+ display:block;text-align:center;
+ background:linear-gradient(90deg,#168edb,#22b5e8);
+ color:white;text-decoration:none;
+ padding:19px;border-radius:16px;
+ font-weight:bold;margin:22px 0 30px;
+}
+label{display:block;font-weight:bold;margin:23px 0 12px}
+input,textarea{
+ width:100%;padding:16px;border-radius:14px;
+ border:1px solid #303959;background:#080e21;
+ color:white;font-size:16px;outline:none;
+}
+textarea{height:230px;resize:vertical;font-family:monospace}
+input:focus,textarea:focus{border-color:#26d7e8}
+.hint{color:#9ba9c8;font-size:13px;line-height:1.6}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tab{
+ flex:1;padding:15px 5px;border:0;border-radius:12px;
+ background:#202844;color:#dce5ff;font-size:14px;
+}
+.tab.active{
+ background:linear-gradient(90deg,#7937ea,#493ce0);
+ color:white;
+}
+.panel{margin-top:16px}
+.hidden{display:none}
+.build{
+ width:100%;padding:19px;border:0;border-radius:14px;
+ background:linear-gradient(90deg,#00c8d8,#13d69a);
+ color:#071b29;font-weight:bold;font-size:18px;
+ margin-top:25px;
+}
+#status{
+ margin-top:16px;padding:13px;
+ border-radius:12px;background:#080e21;
+ color:#a9dfff;line-height:1.6;
+}
+footer{text-align:center;color:#8895b4;font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="logo">🤖</div>
+
+<h1>APK Converter Studio</h1>
+<p class="subtitle">
+আপনার HTML Website কে Android APK অ্যাপে
+রূপান্তর করুন খুব সহজেই!
+</p>
+
+<div class="badge">
+✦ SMART • FAST • EASY APK BUILDER ✦
+</div>
+
+<a class="telegram" href="https://t.me/TuhinEarningHub0"
+target="_blank">✈ JOIN TELEGRAM</a>
+
+<label>✦ ১. অ্যাপের নাম (App Name)</label>
+<input id="appName" type="text"
+placeholder="যেমন: My Web App" maxlength="40">
+<p class="hint">আপনার Android অ্যাপের পছন্দের নাম লিখুন।</p>
+
+<label>✦ ২. Website Source নির্বাচন করুন</label>
+
+<div class="tabs">
+<button class="tab active" id="codeTab">💻 HTML Code</button>
+<button class="tab" id="fileTab">📁 HTML / ZIP File</button>
+</div>
+
+<div class="panel" id="codePanel">
+<textarea id="htmlCode"
+placeholder="এখানে আপনার সম্পূর্ণ HTML কোড Paste করুন..."></textarea>
+<p class="hint">আপনার সম্পূর্ণ HTML কোড এখানে পেস্ট করুন।</p>
+</div>
+
+<div class="panel hidden" id="filePanel">
+<input type="file" id="sourceFile"
+accept=".html,.htm,.zip">
+<p class="hint">HTML অথবা ZIP ফাইল নির্বাচন করুন।</p>
+</div>
+
+<label>✦ ৩. অ্যাপের আইকন (App Icon)</label>
+<input type="file" id="iconFile"
+accept="image/png,image/jpeg,image/webp">
+<p class="hint">আপনার পছন্দের অ্যাপ আইকন নির্বাচন করুন।</p>
+
+<button class="build" id="buildButton">
+🚀 BUILD APK
+</button>
+
+<div id="status">
+আপনার APK Creator Studio প্রস্তুত। শুরু করতে অ্যাপের নাম লিখুন।
+</div>
+
+<footer>
+© 2026 TUHIN APK CREATOR STUDIO
+</footer>
+
+</div>
+
+<script>
+let mode="code";
+
+const codeTab=document.getElementById("codeTab");
+const fileTab=document.getElementById("fileTab");
+
+codeTab.onclick=()=>{
+ mode="code";
+ codeTab.classList.add("active");
+ fileTab.classList.remove("active");
+ document.getElementById("codePanel").classList.remove("hidden");
+ document.getElementById("filePanel").classList.add("hidden");
+};
+
+fileTab.onclick=()=>{
+ mode="file";
+ fileTab.classList.add("active");
+ codeTab.classList.remove("active");
+ document.getElementById("filePanel").classList.remove("hidden");
+ document.getElementById("codePanel").classList.add("hidden");
+};
+
+document.getElementById("buildButton").onclick=()=>{
+ const name=document.getElementById("appName").value.trim();
+ const status=document.getElementById("status");
+
+ if(!name){
+  status.textContent="আগে আপনার অ্যাপের নাম লিখুন।";
+  return;
+ }
+
+ if(mode==="code" &&
+ !document.getElementById("htmlCode").value.trim()){
+  status.textContent="আগে HTML Code পেস্ট করুন।";
+  return;
+ }
+
+ if(mode==="file" &&
+ !document.getElementById("sourceFile").files.length){
+  status.textContent="আগে HTML অথবা ZIP ফাইল নির্বাচন করুন।";
+  return;
+ }
+
+ status.textContent=
+ "আপনার তথ্য গ্রহণ করা হয়েছে। ওয়েব ইন্টারফেস প্রস্তুত! APK তৈরি করার জন্য পরবর্তী ধাপে GitHub Build System যুক্ত করতে হবে।";
+};
+</script>
+</body>
+</html>
